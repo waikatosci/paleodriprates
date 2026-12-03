@@ -13,7 +13,7 @@ change since v1.0.2 is in PATCH_NOTES.md. In summary:
 - The second-laboratory run used as an independent replication of the event on Ni after correction
   for the Ca of each digest (`crosslab_replication.py`).
 - Detrital, lithogenic and prior-carbonate-precipitation screens for the 5.2 and 8.2 ka intervals
-  (`detrital_ternary_screen.py`, `events_differ_lithogenic.py`, `element_covariance.py`).
+  (`detrital_ternary_screen.py`, `events_differ_pcp.py`, `element_covariance.py`).
 - Dripwater integration timescale and growth seasonality (`dripwater_integration_timescale.py`).
 - One-step precipitation calibration on the Heshang P/T series (`manuscript_figures/build_precip_onestep.py`).
 - Figures 5 and 6 as submitted (Fig. 5: dark median and interquartile lines, modern-baseflow star at the

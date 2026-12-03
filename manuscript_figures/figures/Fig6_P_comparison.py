@@ -64,7 +64,7 @@ OUTPUT_PNG = 'Fig6_P_comparison.png'
 
 # ── Styling constants (consistent with Fig 5) ────────────────────
 # LR — primary smooth signal
-LR_LW      = 0.5
+LR_LW = 1.0
 LR_ZORDER  = 4
 
 # HR — high-frequency detail, faint background
@@ -161,18 +161,20 @@ def drip_to_precip_ci(d, age_bp=None):
 # ══════════════════════════════════════════════════════════════════════
 PMIP4_AGE  = 6.0
 PMIP4_ANOM = 10.0
-PMIP4_ERR  = 7.5
+# Brierley et al. (2020) report the East Asian monsoon change only as "<10 %"
+# (their Fig. 7) and give no inter-model spread, so the bar is drawn at that
+# bound with no error bar (no derived statistic is implied).
 
 KCM_KA   = np.array([9, 6.5, 3, 0])
 KCM_ANOM = np.array([44, 44, 33, 0])
 
 PERIODS = [
-    ("Early Hol.\n(9.5–8 ka)",   9500, 8000),
-    ("Mid Hol.\n(8–5 ka)",       8000, 5000),
-    ("5.2 ka\nevent",            5200, 5100),
-    ("Late Hol.\n(5–1 ka)",      5000, 1000),
-    ("Pre-ind.\n(1 ka–200 BP)",  1000,  200),
-    ("Post-1820",                 130,  -70),
+    ("9.5–8\nka",                 9500, 8000),
+    ("8–5\nka",                   8000, 5000),
+    ("5.2 ka\nevent",             5200, 5100),
+    ("5–1\nka",                   5000, 1000),
+    ("1–0.2\nka BP\n(pre-ind.)",  1000,  200),
+    ("post-\n1820\nCE",            130,  -70),
 ]
 
 # ══════════════════════════════════════════════════════════════════════
@@ -183,7 +185,8 @@ from ngeo_style import (apply_style, style_ax, draw_events, EVENTS_FIG6,
                         COL_HS4, COL_HS4_IQR,
                         COL_D18O_P, COL_D18O_FILL,
                         COL_BAR_HS4 as COL_BAR_AP, COL_TRACE, COL_PMIP, COL_KCM)
-apply_style()
+apply_style(final=True)
+from ngeo_style import style_ax_final as style_ax, final_size, event_label, PANEL_FS, TEXT_FS
 EVENTS = EVENTS_FIG6
 
 def compute_kcm_anom(age_hi, age_lo):
@@ -319,11 +322,11 @@ else:
 # FIGURE — single row: a (2/3) | b (1/3)
 # ══════════════════════════════════════════════════════════════════════
 print("Rendering ...")
-fig = plt.figure(figsize=(180 / 25.4, 70 / 25.4))  # 180 mm wide, compact height
+fig = plt.figure(figsize=final_size('Fig6'))
 
-gs = gridspec.GridSpec(1, 2, figure=fig, wspace=0.18,
+gs = gridspec.GridSpec(1, 2, figure=fig, wspace=0.16,
                        width_ratios=[2, 1],
-                       left=0.07, right=0.97, top=0.93, bottom=0.18)
+                       left=0.075, right=0.99, top=0.97, bottom=0.2)
 
 # ─────────────────────────────────────────
 # PANEL a — Holocene P
@@ -408,7 +411,7 @@ if has_d18o:
                           d18o_p[pos_col[0]].values * hu_factor,
                           color=COL_D18O_FILL, alpha=0.40, zorder=1, lw=0)
     ax_a.plot(d18o_p['age_ka'].values, d18o_p[p_name].values * hu_factor,
-              color=COL_D18O_P, lw=0.7, zorder=3.6, label=hu_label)
+              color=COL_D18O_P, lw=0.9, zorder=3.6, label=hu_label)
     # zorder 3.6: above both gradient envelopes (2, 3), below the LR median (4).
     # At zorder 2 the curve is buried under the envelope whenever it shares the
     # reconstruction's level — invisible in 'scaled' mode.
@@ -422,24 +425,23 @@ if SHOW_MODERN_P:
     ax_a.text(8.9, P_MODERN, f'modern local ({P_MODERN:.0f})', fontsize=4.5,
               color='#546E7A', va='bottom', ha='left', zorder=6)
 
-ax_a.set_ylabel(r'Local precipitation (mm yr$^{-1}$)', fontsize=6.5)
+ax_a.set_ylabel(r'Local precipitation (mm yr$^{\mathbf{-1}}$)')
 ax_a.set_ylim(y_lo, y_hi)   # auto-scaled — one-step local P sits ~18% below Yichang-equiv.
 
 # Event labels — position relative to axis limits
-for label, key in [('8.2 ka', '8.2 ka'), ('5.2 ka', '5.2 ka'), ('Post-1750', 'Post-1750')]:
+for label, key in [('8.2\nka', '8.2 ka'), ('5.2\nka', '5.2 ka'), ('post-1750', 'Post-1750')]:
     ev = EVENTS[key]
-    x = ev['c'] if key != 'Post-1750' else 0.25
-    ha = 'center' if key != 'Post-1750' else 'right'
-    ax_a.text(x, y_hi - 0.02 * (y_hi - y_lo), label, ha=ha, va='top', fontsize=5,
-              color='#90A4AE', fontstyle='italic', zorder=6)
+    _t = event_label(ax_a, ev['c'], label, y=0.985, color='#90A4AE')
+    if key == 'Post-1750':
+        _t.set_ha('right'); _t.set_x(0.02)
 ax_a.set_xlim(9, 0)
 ax_a.xaxis.set_major_locator(ticker.MultipleLocator(1))
 ax_a.xaxis.set_minor_locator(ticker.MultipleLocator(0.5))
-ax_a.set_xlabel('Age (ka BP)', fontsize=6.5)
-ax_a.legend(fontsize=5, framealpha=0.9, handlelength=1.5,
-            loc='lower left', borderpad=0.3, handletextpad=0.4)
-ax_a.text(0.01, 0.96, 'a', transform=ax_a.transAxes,
-          fontsize=9, fontweight='bold', va='top')
+ax_a.set_xlabel('Age (ka BP)')
+ax_a.legend(fontsize=TEXT_FS, handlelength=1.6, bbox_to_anchor=(0.12, 0.03),
+            loc='lower left', borderpad=0.2, handletextpad=0.4, labelspacing=0.3)
+ax_a.text(0.015, 0.975, 'a', transform=ax_a.transAxes,
+          fontsize=PANEL_FS, fontweight='bold', va='top')
 
 # ─────────────────────────────────────────
 # PANEL b — Data–model anomaly bars
@@ -489,12 +491,6 @@ for i, (vals, col) in enumerate(zip(data_sets, colours)):
         if not vis:
             bar.set_visible(False)
 
-# PMIP4 error bars
-for j, pm in enumerate(pmip4_anoms):
-    if np.isfinite(pm):
-        ax_b.errorbar(x[j] + offsets[2], pm, yerr=PMIP4_ERR,
-                      fmt='none', ecolor=COL_PMIP, elinewidth=0.5,
-                      capsize=1.5, zorder=5)
 
 legend_patches = [Patch(facecolor=c, edgecolor='white', lw=0.35,
                         alpha=0.90, label=l)
@@ -502,14 +498,15 @@ legend_patches = [Patch(facecolor=c, edgecolor='white', lw=0.35,
 
 ax_b.axhline(0, color='#263238', lw=0.3, ls='-', zorder=2)
 ax_b.set_xticks(x)
-ax_b.set_xticklabels(labels, fontsize=4.5, ha='center')
-ax_b.set_ylabel('P anomaly (%)', fontsize=6.5)
+ax_b.set_xticklabels(labels, fontsize=TEXT_FS, ha='center', linespacing=1.0)
+ax_b.set_ylabel('P anomaly (%)')
+ax_b.tick_params(axis='x', length=0)
 ax_b.set_ylim(-30, 55)
-ax_b.legend(handles=legend_patches, fontsize=4.5, loc='lower left',
-            framealpha=0.9, handlelength=0.8, borderpad=0.3,
-            handletextpad=0.3, labelspacing=0.3)
-ax_b.text(0.02, 0.96, 'b', transform=ax_b.transAxes,
-          fontsize=9, fontweight='bold', va='top')
+ax_b.legend(handles=legend_patches, fontsize=TEXT_FS - 0.5, loc='lower left',
+            handlelength=0.8, borderpad=0.2, borderaxespad=0.3,
+            handletextpad=0.4, labelspacing=0.2)
+ax_b.text(0.03, 0.975, 'b', transform=ax_b.transAxes,
+          fontsize=PANEL_FS, fontweight='bold', va='top')
 
 # ══════════════════════════════════════════════════════════════════════
 # SAVE

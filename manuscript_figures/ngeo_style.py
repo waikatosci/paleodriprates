@@ -42,10 +42,106 @@ NGEO_RC = {
     'savefig.bbox':       'tight',
 }
 
-def apply_style():
-    """Apply NGeo rcParams. Call once at script start."""
+# ══════════════════════════════════════════════════════════════════════
+# FINAL-SIZE STYLE (second revision) — reproduces the Illustrator pass by
+# S.F.M. Breitenbach on the submitted figures, so that figures come out of
+# the scripts at their printed size and need no further editing:
+#   Arial throughout; tick labels 7 pt; axis labels bold 10 pt (9 pt for a
+#   single-column figure, 8 pt for the Fig 2 map); panel letters bold 11 pt;
+#   legends and in-panel text 7 pt, legends frameless.
+# Figure sizes are set in each script to the printed width (FINAL_SIZE_MM).
+# ══════════════════════════════════════════════════════════════════════
+FINAL_RC = dict(NGEO_RC)
+FINAL_RC.update({
+    'font.sans-serif':    ['Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans'],
+    'font.size':          7,
+    'axes.labelsize':     10,
+    'axes.labelweight':   'bold',
+    'axes.titlesize':     7,
+    'axes.linewidth':     0.6,
+    'xtick.labelsize':    7,
+    'ytick.labelsize':    7,
+    'xtick.major.width':  0.6,
+    'ytick.major.width':  0.6,
+    'xtick.major.size':   3.0,
+    'ytick.major.size':   3.0,
+    'xtick.minor.width':  0.4,
+    'ytick.minor.width':  0.4,
+    'xtick.minor.size':   1.6,
+    'ytick.minor.size':   1.6,
+    'legend.fontsize':    7,
+    'legend.frameon':     False,
+    'legend.handlelength': 1.6,
+    'legend.borderaxespad': 0.4,
+    'mathtext.fontset':   'custom',
+    'mathtext.rm':        'Arial',
+    'mathtext.it':        'Arial:italic',
+    'mathtext.bf':        'Arial:bold',
+    'mathtext.default':   'regular',
+})
+# Maths text uses the first of these families that is installed, so that a machine
+# without Arial (e.g. Linux) does not fall back to DejaVu for symbols and superscripts.
+try:
+    from matplotlib import font_manager as _fm
+    _have = {f.name for f in _fm.fontManager.ttflist}
+    _mt = next((n for n in ('Arial', 'Liberation Sans', 'Helvetica') if n in _have), None)
+    if _mt:
+        FINAL_RC.update({'mathtext.rm': _mt, 'mathtext.it': _mt + ':italic',
+                         'mathtext.bf': _mt + ':bold', 'mathtext.sf': _mt})
+except Exception:
+    pass
+PANEL_FS = 11          # panel letter size (pt)
+TEXT_FS  = 7           # in-panel text, legends, annotations (pt)
+
+# Printed sizes of the Illustrator-finished figures (width, height; mm)
+FINAL_SIZE_MM = {
+    'Fig2': (168.4, 66.0),   # taller than the Illustrator version: map now runs to 53°N
+    'Fig3': (81.5, 71.6),
+    'Fig4': (152.5, 53.1),
+    'Fig5': (168.2, 132.2),
+    'Fig6': (177.8, 64.7),
+    'Fig7': (139.2, 76.0),
+}
+
+
+def final_size(fig_key):
+    """(w, h) in inches for the printed figure."""
+    w, h = FINAL_SIZE_MM[fig_key]
+    return (w / 25.4, h / 25.4)
+
+
+def apply_style(final=False):
+    """Apply rcParams. final=True gives the printed-size house style."""
     plt.style.use('default')
-    plt.rcParams.update(NGEO_RC)
+    plt.rcParams.update(FINAL_RC if final else NGEO_RC)
+    if final:
+        import warnings, matplotlib
+        warnings.filterwarnings('ignore', message='findfont')
+        matplotlib.set_loglevel('error')
+
+
+def style_ax_final(ax):
+    """Spine and tick styling for the printed-size style."""
+    for sp in ax.spines.values():
+        sp.set_linewidth(0.6)
+    ax.tick_params(axis='both', which='major', width=0.6, length=3.0, direction='in')
+    ax.tick_params(axis='both', which='minor', width=0.4, length=1.6, direction='in')
+
+
+def event_label(ax, x, text, y=0.97, color='#37474F', fontsize=TEXT_FS):
+    """Bold, stacked event label at the top of an event band (e.g. '8.2\\nka')."""
+    import matplotlib.transforms as mtrans
+    tr = mtrans.blended_transform_factory(ax.transData, ax.transAxes)
+    return ax.text(x, y, text, transform=tr, ha='center', va='top',
+                   fontsize=fontsize, fontweight='bold', color=color,
+                   linespacing=1.0, zorder=15)
+
+
+def uth_markers(ax, ages, errs, y=0.5, color='#546E7A'):
+    """Small dot markers with 2-sigma bars for U-Th tie-points (Illustrator style)."""
+    ax.errorbar(ages, np.full(len(ages), y), xerr=errs, fmt='o', ms=2.2,
+                mfc=color, mec=color, ecolor=color, elinewidth=0.6,
+                capsize=1.2, capthick=0.6, lw=0, zorder=5)
 
 # ══════════════════════════════════════════════════════════════════════
 # COLOUR PALETTE — 3-hue system
@@ -188,7 +284,9 @@ DOUBLE_COL = 180 * MM   # Nature double column
 def panel_label(ax, letter, x=0.02, y=0.96):
     """Bare bold panel letter inside the axes (house convention: no panel titles;
     descriptive text lives in the caption)."""
-    ax.text(x, y, letter, transform=ax.transAxes, fontsize=9, fontweight='bold',
+    ax.text(x, y, letter, transform=ax.transAxes,
+            fontsize=PANEL_FS if plt.rcParams['axes.labelweight'] == 'bold' else 9,
+            fontweight='bold',
             va='top', ha='left', zorder=20)
 
 

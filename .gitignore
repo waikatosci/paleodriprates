@@ -33,3 +33,7 @@ Thumbs.db
 .vscode/
 .idea/
 .crosslab_run/
+
+# third-party gridded inputs for Fig 2 (fetched by manuscript_figures/external/fetch_external.sh; too large for GitHub)
+manuscript_figures/external/SR_LR.tif
+manuscript_figures/external/precip.mon.mean.nc

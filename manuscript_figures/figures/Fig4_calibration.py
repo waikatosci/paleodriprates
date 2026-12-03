@@ -32,7 +32,9 @@ from ngeo_style import (apply_style, style_ax, MM, DOUBLE_COL,
                         COL_NI, COL_NI_FILL, COL_NI_LAB,
                         COL_CO, COL_CO_FILL, COL_CO_LAB,
                         COL_FIT, COL_SCATTER, COL_OBS, COL_RECON, COL_STAT)
-apply_style()
+apply_style(final=True)
+from ngeo_style import style_ax_final as style_ax, final_size, PANEL_FS, TEXT_FS
+from matplotlib.ticker import MaxNLocator
 
 # ══════════════════════════════════════════════════════════════════════
 # THE SINGLE SOURCE
@@ -147,21 +149,21 @@ print(f"  Co: ln μ = {co_mu:.2f}, 2σ = {co_2sd:.2f}")
 # ══════════════════════════════════════════════════════════════════════
 # FIGURE — double column (180 mm)
 # ══════════════════════════════════════════════════════════════════════
-fig, axs = plt.subplots(1, 3, figsize=(180 / 25.4, 55 / 25.4),
-                        gridspec_kw={'width_ratios': [1, 1.5, 1], 'wspace': 0.35})
+fig, axs = plt.subplots(1, 3, figsize=final_size('Fig4'),
+                        gridspec_kw={'width_ratios': [1, 1.5, 1], 'wspace': 0.42})
 for ax in axs:
     style_ax(ax)
 
 # ───────────────────────────────────────── PANEL a
-axs[0].scatter(df_a['P_T_mean'], df_a['drips_mean'], s=15,
-               facecolors='none', edgecolors=COL_SCATTER, linewidth=0.5, zorder=3)
-axs[0].plot(x_fit, y_fit, color=COL_FIT, lw=0.9, zorder=2)
+axs[0].scatter(df_a['P_T_mean'], df_a['drips_mean'], s=22,
+               facecolors='none', edgecolors=COL_SCATTER, linewidth=0.7, zorder=3)
+axs[0].plot(x_fit, y_fit, color=COL_FIT, lw=1.1, zorder=2)
 
 _yr = 2020
 if _yr in _cal.index:
     _i = _cal.index.get_loc(_yr)
     axs[0].scatter(df_a['P_T_mean'].iloc[_i], df_a['drips_mean'].iloc[_i],
-                   s=62, facecolors='none', edgecolors=COL_FIT, linewidth=0.6, zorder=4)
+                   s=80, facecolors='none', edgecolors=COL_FIT, linewidth=0.8, zorder=4)
     print(f"  Ringed {_yr}: P/T={df_a['P_T_mean'].iloc[_i]:.4f}, "
           f"drip={df_a['drips_mean'].iloc[_i]:.2f}")
 
@@ -171,16 +173,18 @@ xm = (df_a['P_T_mean'].max() - df_a['P_T_mean'].min()) * 0.05
 ym = (df_a['drips_mean'].max() - df_a['drips_mean'].min()) * 0.05
 axs[0].set_xlim(df_a['P_T_mean'].min() - xm, df_a['P_T_mean'].max() + xm)
 axs[0].set_ylim(df_a['drips_mean'].min() - ym, df_a['drips_mean'].max() + ym)
-axs[0].text(0.95, 0.08, f'R² = {r_sq:.2f}\np = {p_value:.4f}',
-            transform=axs[0].transAxes, fontsize=5, ha='right', va='bottom', color=COL_STAT)
+axs[0].text(0.95, 0.06, f'R² = {r_sq:.2f}\n$\\mathit{{p}}$ = {p_value:.4f}',
+            transform=axs[0].transAxes, fontsize=TEXT_FS, ha='right', va='bottom', color=COL_STAT)
+axs[0].set_yticks([10, 15, 20, 25])
+axs[0].set_xticks([0.10, 0.15, 0.20])
 axs[0].text(0.04, 0.96, 'a', transform=axs[0].transAxes,
-            fontsize=9, fontweight='bold', va='top')
+            fontsize=PANEL_FS, fontweight='bold', va='top')
 
 # ───────────────────────────────────────── PANEL b
 axs[1].fill_between(df_ni['X(Ni)'], df_ni['Prob(Ni)'], color=COL_NI_FILL, alpha=0.55, zorder=3)
-axs[1].plot(df_ni['X(Ni)'], df_ni['Prob(Ni)'], color=COL_NI, lw=0.9, label='HS4 Ni', zorder=4)
+axs[1].plot(df_ni['X(Ni)'], df_ni['Prob(Ni)'], color=COL_NI, lw=1.1, label='HS4 Ni', zorder=4)
 axs[1].fill_between(df_co['X(Co)'], df_co['Prob(Co)'], color=COL_CO_FILL, alpha=0.55, zorder=2)
-axs[1].plot(df_co['X(Co)'], df_co['Prob(Co)'], color=COL_CO, lw=0.9, label='HS4 Co', zorder=3)
+axs[1].plot(df_co['X(Co)'], df_co['Prob(Co)'], color=COL_CO, lw=1.1, label='HS4 Co', zorder=3)
 
 
 def plot_lab_avg(ax, df_lab, x_prefix, p_prefix, col, label):
@@ -198,7 +202,7 @@ def plot_lab_avg(ax, df_lab, x_prefix, p_prefix, col, label):
         target_col = 'Prob(Ni)' if 'Ni' in label else 'Prob(Co)'
         target_df = df_ni if 'Ni' in label else df_co
         avg_p *= target_df[target_col].max() / avg_p.max()
-    ax.plot(x_grid, avg_p, color=col, alpha=0.7, ls='--', lw=0.6, label=label)
+    ax.plot(x_grid, avg_p, color=col, alpha=0.7, ls='--', lw=0.8, label=label)
     ax.fill_between(x_grid, avg_p, color=col, alpha=0.15)
 
 
@@ -208,19 +212,20 @@ plot_lab_avg(axs[1], df_co_lab, 'X1', 'P_Co1', COL_CO_LAB, 'Lab Co')
 axs[1].axvline(ni_mu, color=COL_NI, ls=':', lw=0.5, alpha=0.7)
 axs[1].axvline(co_mu, color=COL_CO, ls=':', lw=0.5, alpha=0.7)
 axs[1].axvline(0, color='#263238', ls='-', lw=0.25)
-axs[1].text(0.14, 0.62, f'Co\nln μ = {co_mu:.2f}\n2σ = {co_2sd:.2f}',
-            transform=axs[1].transAxes, fontsize=5, va='center', ha='center', color=COL_CO)
-axs[1].text(0.86, 0.62, f'Ni\nln μ = {ni_mu:.2f}\n2σ = {ni_2sd:.2f}',
-            transform=axs[1].transAxes, fontsize=5, va='center', ha='center', color=COL_NI)
-axs[1].set_xlabel(r'ln $k_d$ (s$^{-1}$)')
+axs[1].text(0.03, 0.58, r'$\mathbf{Co}$' + f'\nln μ = {co_mu:.2f}\n2σ = {co_2sd:.2f}',
+            transform=axs[1].transAxes, fontsize=TEXT_FS + 1, va='center', ha='left', color=COL_CO)
+axs[1].text(0.97, 0.58, r'$\mathbf{Ni}$' + f'\nln μ = {ni_mu:.2f}\n2σ = {ni_2sd:.2f}',
+            transform=axs[1].transAxes, fontsize=TEXT_FS + 1, va='center', ha='right', color=COL_NI)
+axs[1].set_xlabel(r'ln $\mathbfit{k}_\mathbf{d}$ (s$^{\mathbf{-1}}$)')
 axs[1].set_ylabel('Probability')
 axs[1].set_xlim(-20, 10)
 all_y = pd.concat([df_ni['Prob(Ni)'].dropna(), df_co['Prob(Co)'].dropna()])
 axs[1].set_ylim(0, all_y.max() * 1.05)
-axs[1].legend(framealpha=0.9, borderpad=0.3, handlelength=1.2,
-              handletextpad=0.3, labelspacing=0.25)
+axs[1].legend(loc='upper right', borderpad=0.1, borderaxespad=0.2, handlelength=1.6,
+              handletextpad=0.4, labelspacing=0.15, fontsize=6.5)
+axs[1].yaxis.set_major_locator(MaxNLocator(4))
 axs[1].text(0.04, 0.96, 'b', transform=axs[1].transAxes,
-            fontsize=9, fontweight='bold', va='top')
+            fontsize=PANEL_FS, fontweight='bold', va='top')
 
 # ───────────────────────────────────────── PANEL c
 axs[2].plot(df_b['Age (P/T Yichang)'], df_b['P/T (Moving Avg, Yichang)'],
@@ -234,16 +239,18 @@ axs[2].scatter(df_b['Age (P/T Yichang)'], df_b['P/T (Reconstructed, Yichang)'],
 axs[2].set_xlabel('Year CE')
 axs[2].set_ylabel('P/T')
 axs[2].set_xlim(1950, 2000)
-axs[2].set_ylim(0.165, 0.205)
+axs[2].set_ylim(0.159, 0.205)   # room below the record for the legend
 # The R2/p annotation is not drawn: panel c is a check on the absolute level of the
 # reconstruction, not an independent test of temporal skill. r_sq_b / p_b are still
 # computed above and printed to stdout for the record.
-axs[2].legend(loc='lower left', framealpha=0.9, borderpad=0.3,
-              handlelength=1.2, handletextpad=0.3, labelspacing=0.25)
+axs[2].legend(loc='lower left', borderpad=0.1, borderaxespad=0.15,
+              handlelength=1.2, handletextpad=0.4, labelspacing=0.15, fontsize=6.5)
+axs[2].set_xticks(np.arange(1950, 2001, 10))
+axs[2].set_yticks([0.170, 0.180, 0.190, 0.200])
 axs[2].text(0.04, 0.96, 'c', transform=axs[2].transAxes,
-            fontsize=9, fontweight='bold', va='top')
+            fontsize=PANEL_FS, fontweight='bold', va='top')
 
-plt.tight_layout()
+fig.subplots_adjust(left=0.07, right=0.99, bottom=0.2, top=0.97)
 for fmt in ('pdf', 'png', 'eps'):
     fig.savefig(f'{OUT_STEM}.{fmt}', dpi=600, bbox_inches='tight')
     print(f"Saved → {OUT_STEM}.{fmt}")

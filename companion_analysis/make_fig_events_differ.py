@@ -7,16 +7,19 @@ figure the SI caption specifies.
 NCOMMS-26-041445-T. Answers Reviewer 2 major 2 (8.2 ka reconciliation) and
 Reviewer 3 major 2 (exclude detrital/PCP at 5.2 ka) by CONTRASTING the two
 intervals. At 5.2 ka the kinetic Co-Ni coupling is pristine (record maximum)
-and the isotopes are silent; at 8.2 ka the chronology breaks, the Co-Ni
-coupling collapses, and the isotopes/PCP indicators excurse.
+and the isotopes are silent; at 8.2 ka the Co-Ni coupling collapses and the
+isotopes/PCP indicators excurse. The chronology does not distinguish them: the
+four out-of-order dates at 8.2 ka all agree with their neighbours within 2 sigma.
 
 Panels (all reproducible from the released Source Data + companion CSV):
-  (a) U-Th age-depth relation across the base: four stratigraphic inversions
-      confined to 228-236.8 cm (10 of the 30 U-Th dates), 2sigma median there 200 yr vs 60 yr elsewhere.
+  (a) U-Th age-depth relation across the base: four dates out of stratigraphic
+      order within 228-236.8 cm (10 of the 30 U-Th dates), all overlapping their
+      neighbours within 2 sigma; 2sigma median there 200 yr vs 60 yr elsewhere.
   (b) Co vs Ni within the 8.2 ka interval (flanking samples grey): coupling
       collapsed (Spearman rho on logs ~ 0.05).
-  (c) Co vs Ni within the 5.2 ka interval: coupling pristine, the strongest
-      in the record (rho ~ 0.96).
+  (c) Co vs Ni within the 5.2 ka interval: coupling pristine (n = 5 primary-run
+      samples, so the in-window rho is +1.00; the sliding-window maximum in (d)
+      is the robust measure).
   (d) Co-Ni coupling in 0.4 ka sliding windows across the Holocene: 5.2 ka is
       the maximum, 8.2 ka a minimum, against a record median ~ 0.46; coupling
       is uncorrelated with Co concentration (not an amplitude effect).
@@ -119,7 +122,7 @@ def main():
     ax.scatter(fl.Ni, fl.Co, s=6, color=COL_BG_300, alpha=0.6, lw=0, label="flanking")
     ax.scatter(e82.Ni, e82.Co, s=14, color=COL_BROWN_500, lw=0.3,
                edgecolor=COL_BG_900, label="8.2 ka", zorder=5)
-    ax.text(0.10, 0.90, f"\u03c1 = {logrho(e82):+.2f}", transform=ax.transAxes,
+    ax.text(0.10, 0.90, f"\u03c1 = {logrho(e82):+.2f} (n = {len(e82)})", transform=ax.transAxes,
             fontsize=6, color=COL_BROWN_500)
     ax.set_xlabel("Ni (ppm)")
     ax.set_ylabel("Co (ppm)")
@@ -136,7 +139,7 @@ def main():
     b1, b0 = np.polyfit(e52.Ni, e52.Co, 1)
     xs = np.linspace(e52.Ni.min(), e52.Ni.max(), 10)
     ax.plot(xs, b0 + b1 * xs, color=COL_BG_900, lw=0.6, ls="--")
-    ax.text(0.10, 0.90, f"\u03c1 = {logrho(e52):+.2f}", transform=ax.transAxes,
+    ax.text(0.10, 0.90, f"\u03c1 = {logrho(e52):+.2f} (n = {len(e52)})", transform=ax.transAxes,
             fontsize=6, color=COL_TEAL_600)
     ax.set_xlabel("Ni (ppm)")
     ax.set_ylabel("Co (ppm)")

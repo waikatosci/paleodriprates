@@ -46,7 +46,7 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.ticker import FuncFormatter
 from matplotlib.transforms import blended_transform_factory
 import ngeo_style as ng
-ng.apply_style()
+ng.apply_style(final=True)
 
 # ── the single source ──────────────────────────────────────────────────
 SOURCE = "HS4_SourceData.xlsx"
@@ -179,9 +179,9 @@ IRM_RING   = "#B35900"
 EVT_COL    = "#795548"   # brown — behind both series
 
 # ── figure ──────────────────────────────────────────────────────────────
-fig = plt.figure(figsize=(180/25.4, 85/25.4))
+fig = plt.figure(figsize=ng.final_size('Fig7'))
 ax  = fig.add_subplot(111)
-fig.subplots_adjust(left=0.16, right=0.82, top=0.90, bottom=0.22)
+fig.subplots_adjust(left=0.085, right=0.915, top=0.88, bottom=0.15)
 
 # ── IRM event bars (lowest zorder — behind everything) ─────────────────
 for lo, hi, pz in event_windows:
@@ -209,10 +209,10 @@ ax.pcolormesh(AGE_E, DRIP_E, V_pdf.T,
 ax.plot(dhr.ka, dhr.pc50, color=COL_MEDIAN,
         lw=0.3, alpha=0.25, zorder=3)
 l_drip, = ax.plot(dlr.ka, dlr.pc50, color=COL_MEDIAN,
-                  lw=0.5, zorder=4,
+                  lw=0.7, zorder=4,
                   label="Co/Ni drip rate (this study)")
-ax.axhline(BASEFLOW, color=ng.COL_BG_400, lw=0.5,
-           ls=(0,(4,3)), zorder=1.5)
+l_base = ax.axhline(BASEFLOW, color=ng.COL_BG_400, lw=0.6,
+                    ls=(0,(4,3)), zorder=1.5, label="Modern baseflow (2004–2023)")
 ax.set_ylim(0, 40)
 ax.set_ylabel("Drip rate (drips min$^{-1}$)")
 ax.tick_params(axis='y')
@@ -224,7 +224,7 @@ ax2.set_ylim(6.0, -2.0)
 ax2.yaxis.set_major_formatter(FuncFormatter(
     lambda v, _: f"{v:.0f}" if v >= 0 else ""))
 ax2.set_yticks([0, 1, 2, 3, 4, 5, 6])
-ax2.set_ylabel("IRM$_{soft}$ flux (10$^{-9}$ A m$^2$ yr$^{-1}$)",
+ax2.set_ylabel(r"IRM$_\mathbf{soft}$ flux (10$^{\mathbf{-9}}$ A m$^\mathbf{2}$ yr$^{\mathbf{-1}}$)",
                color=IRM_COL)
 ax2.tick_params(axis='y', colors=IRM_COL)
 
@@ -233,42 +233,55 @@ gi    = np.arange(0.15, 8.5, 0.05)
 IRM_Z = 10
 ax.plot(irm.age_mid_kaBP, irm_to_drip(irm.flux9),
         color=IRM_COL, lw=0.5, alpha=0.55, zorder=IRM_Z)
-ax.scatter(irm.age_mid_kaBP, irm_to_drip(irm.flux9),
+l_irm_pts = ax.scatter(irm.age_mid_kaBP, irm_to_drip(irm.flux9),
            s=9, color=IRM_COL, edgecolors=IRM_RING,
-           linewidths=0.6, alpha=0.9, zorder=IRM_Z + 0.5)
+           linewidths=0.6, alpha=0.9, zorder=IRM_Z + 0.5,
+           label="IRM$_\\mathrm{soft}$ samples (Zhu et al. 2017)")
 l_irm, = ax.plot(gi,
                  irm_to_drip(gsm(irm.age_mid_kaBP.values,
                                  irm.flux9.values, gi, 0.6)),
                  color=IRM_COL, lw=1.8, zorder=IRM_Z + 1,
-                 label="IRM$_{soft}$ flux (Zhu 2017)")
+                 label="IRM$_\\mathrm{soft}$ smoothed (σ = 600 yr)")
 
 # ── shared styling ──────────────────────────────────────────────────────
 ng.draw_events([ax], ng.EVENTS_FIG6)
 for a in (ax, ax2): a.set_xlim(*XLIM)
 ax.axvline(5.19, color=ng.COL_BG_600, lw=0.4,
            ls=(0,(3,2)), alpha=0.6, zorder=0.7)
-ng.style_ax(ax); ng.style_ax(ax2)
+ng.style_ax_final(ax); ng.style_ax_final(ax2)
+
+# ── event labels (bold, stacked, at the top of each band) ───────────────
+# labels use the event names in the text (~5.2, ~4.1, ~1 ka), not the window centres
+_NAMED = {5.2: "~5.2", 4.1: "~4.1", 1.0: "~1"}
+_lab = [(8.2, "~8.2\nka")]
+for lo, hi, pz in event_windows:
+    _c = (lo + hi) / 2
+    _k = min(_NAMED, key=lambda k: abs(k - _c))
+    _lab.append((_c, _NAMED[_k] + "\nka"))
+for _x, _t in _lab:
+    ng.event_label(ax, _x, _t, y=0.97)
 ax.patch.set_visible(False)
 
 # ── U-Th tie-points + errorbars above the top spine ────────────────────
 trans    = blended_transform_factory(ax.transData, ax.transAxes)
 MARKER_Y = 1.04
 LABEL_Y  = 1.09
-ax.scatter(uth.ka, np.full(len(uth), MARKER_Y), marker="v", s=5,
-           color=ng.COL_BG_700, zorder=8, clip_on=False, transform=trans)
-ax.errorbar(uth.ka, np.full(len(uth), MARKER_Y), xerr=uth.err_ka,
-            fmt="none", ecolor=ng.COL_BG_500, elinewidth=0.4,
-            capsize=1.2, capthick=0.4, zorder=7, clip_on=False,
+_eb = ax.errorbar(uth.ka, np.full(len(uth), MARKER_Y), xerr=uth.err_ka,
+            fmt="o", ms=2.2, mfc=ng.COL_BG_600, mec=ng.COL_BG_600,
+            ecolor=ng.COL_BG_600, elinewidth=0.6,
+            capsize=1.2, capthick=0.6, zorder=7, clip_on=False,
             transform=trans)
-ax.text(9.35, LABEL_Y, "²³⁰Th (±2σ)", fontsize=4.8,
+for _a in _eb.get_children():
+    _a.set_clip_on(False)
+ax.text(9.5, LABEL_Y, r"$^{230}$Th (±2σ)", fontsize=ng.TEXT_FS,
         color=ng.COL_BG_600, va="center", ha="left",
         clip_on=False, transform=trans)
 
 # ── legend ──────────────────────────────────────────────────────────────
-leg = ax.legend(handles=[l_drip, l_irm],
-                loc="lower left", frameon=False, fontsize=5.0,
-                handlelength=1.4, handletextpad=0.4,
-                labelspacing=0.3, borderaxespad=0.6)
+leg = ax.legend(handles=[l_drip, l_base, l_irm_pts, l_irm],
+                loc="lower left", frameon=False, fontsize=ng.TEXT_FS - 0.5,
+                handlelength=1.6, handletextpad=0.4,
+                labelspacing=0.2, borderaxespad=0.3)
 
 fig.canvas.draw()
 inv  = ax.transData.inverted()

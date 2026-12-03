@@ -6,7 +6,7 @@ This repository contains the code, data and Dr Paleo, a browser-based applicatio
 
 The methods and the Heshang Cave (HS4) record are described in:
 
-> Hartland, A., Goswami, B., Höpker, S.N., Park, J., Torres Rojas, D., Liao, J., Fox, B.R.S., Marwan, N., Breitenbach, S.F.M. & Hu, C. (submitted 2026, Nature Communications; NCOMMS-26-041445-T). Decoupled infiltration and isotope signals reveal a hidden East Asian monsoon megadrought. Preprint and DOI to follow.
+> Hartland, A., Goswami, B., Höpker, S.N., Park, J., Torres Rojas, D., Liao, J., Fox, B.R.S., Marwan, N., Breitenbach, S.F.M. & Hu, C. (submitted 2026, Nature Communications; NCOMMS-26-041445-T). Quantifying past monsoon rainfall without oxygen isotopes. Preprint and DOI to follow.
 
 ---
 
@@ -84,7 +84,7 @@ paleodriprates/
 │   │                                  Second-laboratory (2019) run: matrix check,
 │   │                                      sensitivity, Ca-corrected replication
 │   ├── detrital_ternary_screen.py     Detrital and source-covariance screens
-│   ├── events_differ_lithogenic.py,
+│   ├── events_differ_pcp.py,
 │   │   make_fig_events_differ.py      8.2 ka and 5.2 ka event comparison
 │   ├── dripwater_source_stability.py,
 │   │   source_variation_propagation.py
@@ -277,7 +277,7 @@ The stalagmite proxy data, the U-Th chronology and the dripwater monitoring reco
 ## Citation
 
 Manuscript:
-> Hartland, A., Goswami, B., Höpker, S.N., Park, J., Torres Rojas, D., Liao, J., Fox, B.R.S., Marwan, N., Breitenbach, S.F.M. & Hu, C. (submitted 2026, Nature Communications; NCOMMS-26-041445-T). Decoupled infiltration and isotope signals reveal a hidden East Asian monsoon megadrought. Preprint and DOI to follow.
+> Hartland, A., Goswami, B., Höpker, S.N., Park, J., Torres Rojas, D., Liao, J., Fox, B.R.S., Marwan, N., Breitenbach, S.F.M. & Hu, C. (submitted 2026, Nature Communications; NCOMMS-26-041445-T). Quantifying past monsoon rainfall without oxygen isotopes. Preprint and DOI to follow.
 
 Repository:
 > Hartland, A. et al. (2025). PaleodripRates: Code for stalagmite drip rate and precipitation reconstruction. Zenodo. https://doi.org/10.5281/zenodo.16392750

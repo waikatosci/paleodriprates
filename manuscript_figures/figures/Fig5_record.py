@@ -19,9 +19,13 @@ Nature Communications production figure — two-panel layout.
                epikarst / kinetic noise
              - LR (1 cm interpolated, ~258 pts): thicker lines showing the
                smoother signal backbone
-           + age-propagated IQR envelope + 30°N June insolation +
-           approximate precipitation axis.
-  Panel b: δ¹⁸O (best-estimate chronology) + age-propagated IQR band.
+           + 30°N June insolation + approximate precipitation axis.
+  Panel b: δ¹⁸O (best-estimate chronology).
+
+Second revision (Reviewer 1, comment 2): the age-propagated envelopes are no longer
+drawn here (SHOW_AP = False); they are shown in the Supplementary figure built by
+manuscript_figures/figures/FigS_age_propagated.py. Styling reproduces the Illustrator
+pass on the submitted figure (ngeo_style final-size style).
 
 Event zoom panels (c1–c3) moved to extended data figure.
 Colour palette from ngeo_style for manuscript consistency.
@@ -88,7 +92,10 @@ from ngeo_style import (apply_style, style_ax, make_heatmap_cmap,
                         COL_MEDIAN, COL_IQR, COL_D18O,
                         COL_AP, COL_BASEFLOW, COL_INSOL,
                         COL_BG_500, COL_BG_600, COL_BG_700)
-apply_style()
+apply_style(final=True)
+from ngeo_style import style_ax_final as style_ax, final_size, event_label, PANEL_FS, TEXT_FS
+SHOW_AP = False     # R1.2: age-propagated envelopes moved to the SI
+GREY_AX = '#8A9AA3' # secondary-axis grey (P and insolation)
 
 # EVENTS_FIG5 is defined in yr BP in ngeo_style; rescale to ka for this figure.
 EVENTS = {k: {**v, 'c': v['c']/1000.0, 'hw': v.get('hw',200)/1000.0}
@@ -177,42 +184,26 @@ def draw_event_bands(axes, events):
 
 
 def add_event_labels(ax, events):
-    """Two-tier labelling: age labels inside bands + descriptive arrows."""
+    """Bold stacked event labels at the top of each band, plus plain descriptive
+    labels with thin arrows (no bubbles), as in the Illustrator-finished figure."""
     y_top = ax.get_ylim()[1]
+    event_label(ax, events['8.2 ka']['c'], '8.2\nka', y=0.975, color='#37474F')
+    event_label(ax, events['5.2 ka']['c'], '5.2\nka', y=0.975, color='#37474F')
+    _t = event_label(ax, 0.30, 'post-1750', y=0.975, color='#37474F')
+    _t.set_ha('right')
 
-    # Tier 1: age labels inside / near bands
-    ax.text(events['8.2 ka']['c'], y_top * 0.96, '8.2 ka',
-            ha='center', va='top', fontsize=5.5, color='#333',
-            fontstyle='italic', zorder=8,
-            bbox=dict(boxstyle='round,pad=0.12', fc='white', ec='none', alpha=0.8))
-    ax.text(events['5.2 ka']['c'], y_top * 0.96, '5.2 ka',
-            ha='center', va='top', fontsize=5.5, color='#333',
-            fontstyle='italic', zorder=8,
-            bbox=dict(boxstyle='round,pad=0.12', fc='white', ec='none', alpha=0.8))
-    ax.text(0.25, y_top * 0.96, 'Post-1750',
-            ha='right', va='top', fontsize=5.5, color='#333',
-            fontstyle='italic', zorder=8,
-            bbox=dict(boxstyle='round,pad=0.12', fc='white', ec='none', alpha=0.8))
-
-    # Tier 2: descriptive labels with arrows
-    desc = dict(fontsize=5.5, color='#444', ha='center', va='bottom', zorder=8,
-                bbox=dict(boxstyle='round,pad=0.12', fc='white',
-                          ec='#AAA', lw=0.4, alpha=0.9))
-    arrow = dict(arrowstyle='->', color='#555', lw=0.6, shrinkA=2, shrinkB=2)
-
-    ax.annotate('Laurentide ice\nsheet collapse',
+    desc = dict(fontsize=TEXT_FS + 1, color='#444', ha='left', va='center', zorder=8,
+                linespacing=1.1)
+    arrow = dict(arrowstyle='->', color='#555', lw=0.7, shrinkA=1, shrinkB=2)
+    ax.annotate('Collapse of\nLaurentide Ice Sheet',
                 xy=(events['8.2 ka']['c'], y_top * 0.70),
-                xytext=(6.8, y_top * 0.90),
-                arrowprops=arrow, **desc)
+                xytext=(5.95, y_top * 0.82), arrowprops=arrow, **desc)
     ax.annotate('End of\nGreen Sahara',
-    #            xy=(events['5.2 ka']['c'], y_top * 0.35),
-		xy=(5.2, 26),
-                xytext=(4.0, y_top * 0.78),
+                xy=(5.2, 26), xytext=(4.55, y_top * 0.68),
                 arrowprops=arrow, **desc)
     ax.annotate('Late Little\nIce Age',
-                xy=(0.15, 28),
-                xytext=(0.9, y_top * 0.75),
-                arrowprops=arrow, **desc)
+                xy=(0.15, 28), xytext=(1.15, y_top * 0.60),
+                arrowprops=arrow, **dict(desc, ha='center'))
 
 
 def load_d18o_ap_iqr(age_grid):
@@ -403,10 +394,10 @@ print(f"  Insolation: {INSOL_FILE} -> {insol.min():.1f}-{insol.max():.1f} W m-2 
 # FIGURE — two panels (v20 layout)
 # ══════════════════════════════════════════════════════════════════════
 print("Rendering ...")
-fig = plt.figure(figsize=(180 / 25.4, 140 / 25.4))
-gs = gridspec.GridSpec(2, 1, figure=fig, hspace=0.12,
-                       height_ratios=[4.0, 2.5],
-                       left=0.16, right=0.82, top=0.96, bottom=0.08)
+fig = plt.figure(figsize=final_size('Fig5'))
+gs = gridspec.GridSpec(2, 1, figure=fig, hspace=0.04,
+                       height_ratios=[4.0, 2.4],
+                       left=0.145, right=0.835, top=0.955, bottom=0.075)
 
 ax_hero = fig.add_subplot(gs[0])
 ax_d18o = fig.add_subplot(gs[1], sharex=ax_hero)
@@ -425,16 +416,14 @@ im = ax_hero.pcolormesh(AGE_E, DRIP_E, V_pdf.T, cmap=hm_cmap,
                         rasterized=True, zorder=1)
 
 # ── HR overlay: high-frequency detail (thin, semi-transparent) ──
-ax_hero.plot(dr_hr['age'].values, dr_hr['pc25'].values,
-             color=COL_IQR, ls=HR_IQR_LS, lw=HR_IQR_LW, alpha=HR_IQR_A, zorder=3)
-ax_hero.plot(dr_hr['age'].values, dr_hr['pc75'].values,
-             color=COL_IQR, ls=HR_IQR_LS, lw=HR_IQR_LW, alpha=HR_IQR_A, zorder=3)
+# native-resolution IQR not drawn: at print size it is not legible over the heatmap,
+# which already shows the posterior spread at native resolution
 ax_hero.plot(dr_hr['age'].values, dr_hr['pc50'].values,
              color=COL_MEDIAN, lw=HR_MEDIAN_LW, alpha=HR_MEDIAN_A, zorder=3)
 
 # ── LR overlay: smooth backbone (primary, solid) ──
 ax_hero.plot(dr_lr['age'].values, dr_lr['pc50'].values,
-             color=COL_MEDIAN, lw=LR_MEDIAN_LW, zorder=4,
+             color=COL_MEDIAN, lw=0.8, zorder=4,
              label='Median (best-estimate)')
 ax_hero.plot(dr_lr['age'].values, dr_lr['pc25'].values,
              color=COL_IQR, ls=LR_IQR_LS, lw=LR_IQR_LW, alpha=LR_IQR_A, zorder=4)
@@ -443,7 +432,7 @@ ax_hero.plot(dr_lr['age'].values, dr_lr['pc75'].values,
              label='IQR (best-estimate)')
 
 # AP IQR envelope
-if has_ap:
+if has_ap and SHOW_AP:
     ax_hero.fill_between(ap[age_col_ap].values,
                          ap[p25_col].values, ap[p75_col].values,
                          color=COL_AP, alpha=AP_ALPHA, lw=0, zorder=5,
@@ -454,69 +443,67 @@ if has_ap:
                  color=COL_AP, lw=AP_EDGE_LW, alpha=AP_EDGE_A, zorder=5)
 
 # Baseflow anchor
-ax_hero.plot(BASEFLOW_AGE, BASEFLOW_DRIP, '*', color=COL_BASEFLOW,
-             markersize=7, zorder=7, clip_on=False,
-             markeredgecolor='white', markeredgewidth=0.3)
+import ngeo_style as _ng
+ax_hero.axhline(BASEFLOW_DRIP, color=_ng.COL_BG_600, lw=0.6, ls=(0, (4, 3)), zorder=2,
+                label='Modern baseflow (2004–2023)')
+# (baseflow star removed: the dashed baseflow line carries this)
 
 ax_hero.set_ylim(0, 45)
 ax_hero.yaxis.set_major_locator(ticker.MultipleLocator(10))
 ax_hero.yaxis.set_minor_locator(ticker.MultipleLocator(5))
-ax_hero.set_ylabel(r'Drip rate (drips min$^{-1}$)', labelpad=8)
+ax_hero.set_ylabel(r'Drip rate (drips min$^{\mathbf{-1}}$)', labelpad=4)
 
 # Precipitation axis (secondary left)
 ax_precip = ax_hero.secondary_yaxis('left',
                                      functions=(drip_to_precip, precip_to_drip))
-ax_precip.set_ylabel(r'$\sim$P (mm yr$^{-1}$)', fontsize=5, color='#777',
-                     labelpad=1, fontstyle='italic')
-ax_precip.tick_params(axis='y', colors='#777', labelsize=5,
-                      width=0.4, length=2, direction='in', pad=1)
-ax_precip.spines['left'].set_position(('outward', 30))
-ax_precip.spines['left'].set_color('#777')
-ax_precip.spines['left'].set_linewidth(0.4)
+ax_precip.set_ylabel(r'approx. P (mm yr$^{\mathbf{-1}}$)', color=GREY_AX, labelpad=2)
+ax_precip.tick_params(axis='y', colors=GREY_AX, labelsize=7,
+                      width=0.6, length=3, direction='in', pad=2)
+ax_precip.spines['left'].set_position(('outward', 36))
+ax_precip.spines['left'].set_color(GREY_AX)
+ax_precip.spines['left'].set_linewidth(0.6)
 
 # Insolation overlay
 ax_insol = ax_hero.twinx()
-ax_insol.plot(age_grid, insol, color=COL_INSOL, lw=0.8, alpha=0.7,
+ax_insol.plot(age_grid, insol, color=COL_INSOL, lw=1.0, alpha=0.8,
               zorder=2, label='30°N June insolation')
-ax_insol.set_ylabel(r'Insolation (W m$^{-2}$)', color=COL_INSOL,
-                    fontsize=6, labelpad=6)
-ax_insol.tick_params(axis='y', colors=COL_INSOL, labelsize=5,
-                     width=0.4, length=2, direction='in')
-ax_insol.spines['right'].set_color(COL_INSOL)
-ax_insol.spines['right'].set_linewidth(0.4)
+ax_insol.set_ylabel(r'Insolation (W m$^{\mathbf{-2}}$)', color=GREY_AX, labelpad=4)
+ax_insol.tick_params(axis='y', colors=GREY_AX, labelsize=7,
+                     width=0.6, length=3, direction='in')
+ax_insol.spines['right'].set_color(GREY_AX)
+ax_insol.spines['right'].set_linewidth(0.6)
 ax_insol.set_ylim(450, 530)
 
 # Combined legend
 h1, l1 = ax_hero.get_legend_handles_labels()
 h2, l2 = ax_insol.get_legend_handles_labels()
-ax_hero.legend(h1 + h2, l1 + l2, loc='lower left', frameon=True,
-               framealpha=0.9, fontsize=5.5, ncol=1,
-               bbox_to_anchor=(0.01, 0.02))
+ax_hero.legend(h1 + h2, l1 + l2, loc='lower left', frameon=False,
+               fontsize=TEXT_FS + 1, ncol=1, labelspacing=0.25,
+               bbox_to_anchor=(0.01, 0.01))
 
 # Event labels (two-tier)
 add_event_labels(ax_hero, EVENTS)
 
 # Panel label
-ax_hero.text(0.015, 0.96, 'a', transform=ax_hero.transAxes,
-             fontsize=10, fontweight='bold', va='top',
-             bbox=dict(boxstyle='round,pad=0.2',
-                       fc='white', ec='none', alpha=0.8))
+ax_hero.text(0.012, 0.975, 'a', transform=ax_hero.transAxes,
+             fontsize=PANEL_FS + 1, fontweight='bold', va='top')
 plt.setp(ax_hero.get_xticklabels(), visible=False)
 
 # Colourbar
 pos_a = ax_hero.get_position()
-cbar_ax = fig.add_axes([pos_a.x1 + 0.08, pos_a.y0, 0.010, pos_a.height])
+cbar_ax = fig.add_axes([pos_a.x1 + 0.085, pos_a.y0, 0.012, pos_a.height])
 cbar = fig.colorbar(im, cax=cbar_ax, ticks=[0, 0.5, 1])
-cbar.set_label('Normalised PDF', fontsize=5, labelpad=4)
-cbar.ax.tick_params(labelsize=4)
-cbar.outline.set_linewidth(0.4)
+cbar.set_label('Normalised PDF', labelpad=4)
+cbar.ax.tick_params(labelsize=7, width=0.6, length=3)
+cbar.ax.set_yticklabels(['0.0', '0.5', '1.0'])
+cbar.outline.set_linewidth(0.6)
 
 # ══════════════════════════════════════════════════════════════════════
 # PANEL b — δ¹⁸O with age-propagated IQR
 # ══════════════════════════════════════════════════════════════════════
 
 # AP IQR band
-if has_d18o_ap:
+if has_d18o_ap and SHOW_AP:
     ax_d18o.fill_between(d18o_ap_ages, d18o_ap_pc25, d18o_ap_pc75,
                          color=COL_AP, alpha=AP_ALPHA, lw=0, zorder=2,
                          label='Age-propagated IQR')
@@ -527,20 +514,21 @@ if has_d18o_ap:
 
 # Raw δ¹⁸O
 ax_d18o.plot(iso_data['age'].values, iso_data['d18O'].values,
-             color=COL_D18O, lw=0.6, zorder=4,
+             color=COL_D18O, lw=0.8, zorder=4,
              label='δ¹⁸O (best-estimate)')
 
-ax_d18o.set_ylabel(r'$\delta^{18}$O (‰ VPDB)', labelpad=8)
+ax_d18o.set_ylabel(r'δ$^{\mathbf{18}}$O (‰ VPDB)', labelpad=4)
+ax_d18o.yaxis.set_major_locator(ticker.MultipleLocator(1))
+ax_d18o.yaxis.set_minor_locator(ticker.MultipleLocator(0.5))
 y_lo = iso_data['d18O'].quantile(0.995) + 0.3
 y_hi = iso_data['d18O'].quantile(0.005) - 0.3
 ax_d18o.set_ylim(y_lo, y_hi)
 
-ax_d18o.legend(loc='upper right', frameon=True, framealpha=0.9, fontsize=5.5)
+if SHOW_AP:
+    ax_d18o.legend(loc='upper right', frameon=False, fontsize=TEXT_FS + 1)
 
-ax_d18o.text(0.015, 0.94, 'b', transform=ax_d18o.transAxes,
-             fontsize=10, fontweight='bold', va='top',
-             bbox=dict(boxstyle='round,pad=0.2',
-                       fc='white', ec='none', alpha=0.8))
+ax_d18o.text(0.012, 0.955, 'b', transform=ax_d18o.transAxes,
+             fontsize=PANEL_FS + 1, fontweight='bold', va='top')
 
 # ══════════════════════════════════════════════════════════════════════
 # SHARED
@@ -548,7 +536,7 @@ ax_d18o.text(0.015, 0.94, 'b', transform=ax_d18o.transAxes,
 # the calibrated modern baseflow marker sits at BASEFLOW_AGE, just younger than the top of the
 # record, so the young end of the axis is extended to keep it inside the frame
 ax_hero.set_xlim(hm_ages.max(), min(hm_ages.min(), BASEFLOW_AGE - 0.10))
-ax_d18o.set_xlabel('Age (ka BP)', fontsize=7, fontweight='bold')
+ax_d18o.set_xlabel('Age (ka BP)')
 ax_d18o.xaxis.set_major_locator(ticker.MaxNLocator(12))
 ax_d18o.xaxis.set_minor_locator(ticker.AutoMinorLocator(2))
 
@@ -571,15 +559,17 @@ if ad_e is not None:
     trans    = blended_transform_factory(ax_hero.transData, ax_hero.transAxes)
     MARKER_Y = 1.04
     LABEL_Y  = 1.09
-    ax_hero.scatter(uth['ka'], np.full(len(uth), MARKER_Y), marker='v', s=5,
-                    color=COL_BG_700, zorder=8, clip_on=False, transform=trans)
-    ax_hero.errorbar(uth['ka'], np.full(len(uth), MARKER_Y), xerr=uth['err_ka'],
-                     fmt='none', ecolor=COL_BG_500, elinewidth=0.4,
-                     capsize=1.2, capthick=0.4, zorder=7, clip_on=False,
+    MARKER_Y = 1.035
+    _eb = ax_hero.errorbar(uth['ka'], np.full(len(uth), MARKER_Y), xerr=uth['err_ka'],
+                     fmt='o', ms=2.0, mfc=COL_BG_600, mec=COL_BG_600,
+                     ecolor=COL_BG_600, elinewidth=0.6,
+                     capsize=1.2, capthick=0.6, zorder=7, clip_on=False,
                      transform=trans)
+    for _a in _eb.get_children():
+        _a.set_clip_on(False)
     # Fig. 7 places the label 0.15 ka inside the left (older) edge; same inset here.
-    ax_hero.text(ax_hero.get_xlim()[0] - 0.15, LABEL_Y, '\u00b2\u00b3\u2070Th (\u00b12\u03c3)',
-                 fontsize=4.8, color=COL_BG_600, va='center', ha='left',
+    ax_hero.text(ax_hero.get_xlim()[0] + 0.08, MARKER_Y, r'$^{230}$Th (±2σ)',
+                 fontsize=TEXT_FS, color=COL_BG_600, va='center', ha='right',
                  clip_on=False, transform=trans)
     print(f"  \u00b2\u00b3\u2070Th tie-points: {len(uth)} plotted "
           f"(2\u03c3 {uth.err2s.min():.0f}\u2013{uth.err2s.max():.0f} yr)")

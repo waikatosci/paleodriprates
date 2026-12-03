@@ -116,9 +116,9 @@ Applied on top of the round-2 patch; every number below is printed by
 
 ## Merged from the July revision bundle (nc-monsoon-code, 22 Sep 2026)
 
-`dripwater/` (SF6, SF7, SM11.6), `companion_analysis/events_differ_lithogenic.py`
-and `make_fig_events_differ.py` (SM13, SF9; the digest now reads from workbook
-sheet `07_lithogenic_8p2ka` when `HS4_8p2ka_digest_2017.xlsx` is absent),
+`dripwater/` (SF6, SF7, SM11.6), `companion_analysis/events_differ_pcp.py`
+and `make_fig_events_differ.py` (SM13, SF9; the 8.2 ka digest Mg, Sr and Ca are in workbook
+sheet `07_PCP_8p2ka`),
 `age_model.csv` in each `extended_data/` folder (SF11, SF13, SF16),
 `extended_data/Ex_Data_2_RQA/` (SF12), `dr_app/PRODUCTION_SETTINGS.md`,
 `COMMIT_PLAN.md`. `manuscript_figures/external/calibration_onestep.csv` was
@@ -396,7 +396,7 @@ and after the transplant.
 The Results gave Cr at the event as "at most ×1.8" in one paragraph and "×1.36, p = 0.06" in the
 next. Both reproduce: ×1.8 is EF_Cr_max in the 5.2 ka core against the local rolling baseline
 (detrital_ternary_screen.py; TableS_event_enrichment), ×1.36 is the window-median contrast against
-the rest of the record (events_differ_lithogenic.py, S13). The text now says which is which.
+the rest of the record. The text now says which is which.
 
 ## 24 Sep 2026: TraCE product name (manuscript only)
 
