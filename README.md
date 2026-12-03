@@ -32,7 +32,6 @@ There are two ways to run the model: a Flask web app (recommended for most users
 paleodriprates/
 │
 ├── README.md                          This file
-├── PATCH_NOTES.md                     Change log for the revision (what changed and why)
 ├── LICENSE                            MIT License
 ├── requirements.txt                   pip install path
 ├── drip_rate.yml                      Conda environment file (recommended)
@@ -270,7 +269,7 @@ All tests report effect sizes and bootstrap 95% confidence intervals.
 
 ## Data Availability
 
-The stalagmite proxy data, the U-Th chronology and the dripwater monitoring record are in this repository (`dr_app/HS4_example_inputs/`, `Drip_rate.xlsx`, `dripwater/`). Every main-text display item is drawn from the single workbook `manuscript_figures/HS4_SourceData.xlsx` (drip-rate reconstruction at σ = π/√6). The full trace-element measurement report of the second-laboratory run is in `manuscript_figures/external/HS4_TE_full_suite_both_labs.xlsx`. Bulk arrays too large for the repository (for example the age-propagated realisation ensemble) are in the Zenodo archive: [DOI 10.5281/zenodo.16392750](https://doi.org/10.5281/zenodo.16392750).
+The stalagmite proxy data, the U-Th chronology and the dripwater monitoring record are in this repository (`dr_app/HS4_example_inputs/`, `Drip_rate.xlsx`, `dripwater/`). Every main-text display item is drawn from the single workbook `manuscript_figures/HS4_SourceData.xlsx` (drip-rate reconstruction at σ = π/√6). The full trace-element measurement report of the second-laboratory run is in `manuscript_figures/external/HS4_TE_full_suite_both_labs.xlsx`. The full ensemble of age-propagated drip-rate realisations is too large for the repository. Its summary (`manuscript_figures/external/drip_rate_summary_ap.csv`) is included; the ensemble itself can be regenerated with Dr Paleo in age mode at the settings in `dr_app/PRODUCTION_SETTINGS.md` (run 3), or obtained from the corresponding author on request.
 
 ---
 
@@ -280,7 +279,7 @@ Manuscript:
 > Hartland, A., Goswami, B., Höpker, S.N., Park, J., Torres Rojas, D., Liao, J., Fox, B.R.S., Marwan, N., Breitenbach, S.F.M. & Hu, C. (submitted 2026, Nature Communications; NCOMMS-26-041445-T). Quantifying past monsoon rainfall without oxygen isotopes. Preprint and DOI to follow.
 
 Repository:
-> Hartland, A. et al. (2025). PaleodripRates: Code for stalagmite drip rate and precipitation reconstruction. Zenodo. https://doi.org/10.5281/zenodo.16392750
+> Hartland, A., Goswami, B. & Park, J. (2026). waikatosci/paleodriprates (v1.3.0). Zenodo. The archive DOI for each version is listed on the release page: https://github.com/waikatosci/paleodriprates/releases
 
 Partitioning model foundation:
 > Lindeman, I., Hansen, M., Scholz, D., Breitenbach, S.F.M. & Hartland, A. (2022). Effects of organic matter complexation on partitioning of transition metals into calcite: cave-analogue crystal growth experiments. Geochimica et Cosmochimica Acta 317, 118-137.

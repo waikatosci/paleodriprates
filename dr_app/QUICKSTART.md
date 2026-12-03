@@ -11,7 +11,7 @@ git clone https://github.com/waikatosci/paleodriprates.git
 cd paleodriprates
 ```
 
-Or download and extract the [Zenodo archive](https://doi.org/10.5281/zenodo.16392750).
+Or download and extract a release archive from the [release page](https://github.com/waikatosci/paleodriprates/releases), where each version also carries its Zenodo DOI.
 
 ---
 
@@ -165,7 +165,7 @@ If you use Dr Paleo, please cite:
 
 > Hartland, A., Goswami, B., Höpker, S.N., Park, J., Torres Rojas, D., Liao, J., Fox, B.R.S., Marwan, N., Breitenbach, S.F.M. & Hu, C. (submitted 2026, Nature Communications; NCOMMS-26-041445-T). Quantifying past monsoon rainfall without oxygen isotopes. Preprint and DOI to follow.
 
-Code and data: [github.com/waikatosci/paleodriprates](https://github.com/waikatosci/paleodriprates) · [doi:10.5281/zenodo.16392750](https://doi.org/10.5281/zenodo.16392750)
+Code and data: [github.com/waikatosci/paleodriprates](https://github.com/waikatosci/paleodriprates) · [releases and Zenodo archives](https://github.com/waikatosci/paleodriprates/releases)
 
 ---
 

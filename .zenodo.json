@@ -17,7 +17,7 @@
       "affiliation": "Lincoln Agritech Ltd"
     }
   ],
-  "description": "<p>Python code and data for the kinetic proxy reconstruction of stalagmite drip rates and precipitation from Co and Ni in speleothem calcite (organic-metal complex dissociation, Bayesian inversion), with the HS4 (Heshang Cave, central China) inputs, the calibration, the companion analyses and every script behind the display items of Hartland et al., \"Quantifying past monsoon rainfall without oxygen isotopes\", Nature Communications (NCOMMS-26-041445).</p><p>This version is the state of the repository at acceptance (3 December 2026) and reproduces the published figures. Changes since v1.2.0: figure scripts at printed size with the typography of the Illustrator pass built in; Fig. 2 redrawn with the modern monsoon fringe digitised from Wang et al. (2014) and Corchia Cave added; Fig. 5 without the age-propagated envelope (now a supplementary figure); the PMIP4 bar in Fig. 6b plotted without an error bar; the Source Data workbook updated (monsoon fringe, Corchia, Mg-Sr-Ca digest for the 8.2 ka interval); events_differ_pcp.py replacing events_differ_lithogenic.py; insolation_common_filter.py added; documentation updated. Full detail is in PATCH_NOTES.md.</p><p>Bulk arrays too large for the repository (the age-propagated realisation ensemble) are deposited separately (10.5281/zenodo.16392750).</p>",
+  "description": "<p>Python code and data for the kinetic proxy reconstruction of stalagmite drip rates and precipitation from Co and Ni in speleothem calcite (organic-metal complex dissociation, Bayesian inversion), with the HS4 (Heshang Cave, central China) inputs, the calibration, the companion analyses and every script behind the display items of Hartland et al., \"Quantifying past monsoon rainfall without oxygen isotopes\", Nature Communications (NCOMMS-26-041445).</p><p>This version is the state of the repository at acceptance (3 December 2026) and reproduces the published figures. Changes since v1.2.0: figure scripts at printed size with the typography of the Illustrator pass built in; Fig. 2 redrawn with the modern monsoon fringe digitised from Wang et al. (2014) and Corchia Cave added; Fig. 5 without the age-propagated envelope (now a supplementary figure); the PMIP4 bar in Fig. 6b plotted without an error bar; the Source Data workbook updated (monsoon fringe, Corchia, Mg-Sr-Ca digest for the 8.2 ka interval); events_differ_pcp.py replacing events_differ_lithogenic.py; insolation_common_filter.py added; documentation updated.</p><p>The full ensemble of age-propagated drip-rate realisations is too large for the archive; its summary is included, and the ensemble can be regenerated with the released code at the documented run settings.</p>",
   "keywords": [
     "speleothem",
     "stalagmite",
@@ -34,12 +34,6 @@
       "relation": "isSupplementTo",
       "resource_type": "software",
       "scheme": "url"
-    },
-    {
-      "identifier": "10.5281/zenodo.16392750",
-      "relation": "isSupplementedBy",
-      "resource_type": "dataset",
-      "scheme": "doi"
     }
   ],
   "grants": [

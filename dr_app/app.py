@@ -1462,8 +1462,8 @@ HTML = r'''<!DOCTYPE html>
             <a href="https://github.com/waikatosci/paleodriprates" target="_blank"
                style="color:var(--accent)">github.com/waikatosci/paleodriprates</a>
             &nbsp;·&nbsp;
-            <a href="https://doi.org/10.5281/zenodo.16392750" target="_blank"
-               style="color:var(--accent)">doi:10.5281/zenodo.16392750</a>
+            <a href="https://github.com/waikatosci/paleodriprates/releases" target="_blank"
+               style="color:var(--accent)">releases and Zenodo archives</a>
           </div>
         </div>
       </div>
