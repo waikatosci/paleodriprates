@@ -171,10 +171,10 @@ axs[0].set_xlabel('P/T')
 axs[0].set_ylabel(r'Drip rate (drips min$^{-1}$)')
 xm = (df_a['P_T_mean'].max() - df_a['P_T_mean'].min()) * 0.05
 ym = (df_a['drips_mean'].max() - df_a['drips_mean'].min()) * 0.05
-axs[0].set_xlim(df_a['P_T_mean'].min() - xm, df_a['P_T_mean'].max() + xm)
+axs[0].set_xlim(df_a['P_T_mean'].min() - xm, df_a['P_T_mean'].max() + 1.6 * xm)  # room for the ringed 2020 point
 axs[0].set_ylim(df_a['drips_mean'].min() - ym, df_a['drips_mean'].max() + ym)
-axs[0].text(0.95, 0.06, f'R² = {r_sq:.2f}\n$\\mathit{{p}}$ = {p_value:.4f}',
-            transform=axs[0].transAxes, fontsize=TEXT_FS, ha='right', va='bottom', color=COL_STAT)
+axs[0].text(0.05, 0.80, f'R² = {r_sq:.2f}\n$\\mathit{{p}}$ = {p_value:.4f}',
+            transform=axs[0].transAxes, fontsize=TEXT_FS, ha='left', va='top', color=COL_STAT)
 axs[0].set_yticks([10, 15, 20, 25])
 axs[0].set_xticks([0.10, 0.15, 0.20])
 axs[0].text(0.04, 0.96, 'a', transform=axs[0].transAxes,
@@ -212,17 +212,20 @@ plot_lab_avg(axs[1], df_co_lab, 'X1', 'P_Co1', COL_CO_LAB, 'Lab Co')
 axs[1].axvline(ni_mu, color=COL_NI, ls=':', lw=0.5, alpha=0.7)
 axs[1].axvline(co_mu, color=COL_CO, ls=':', lw=0.5, alpha=0.7)
 axs[1].axvline(0, color='#263238', ls='-', lw=0.25)
-axs[1].text(0.03, 0.58, r'$\mathbf{Co}$' + f'\nln μ = {co_mu:.2f}\n2σ = {co_2sd:.2f}',
-            transform=axs[1].transAxes, fontsize=TEXT_FS + 1, va='center', ha='left', color=COL_CO)
-axs[1].text(0.97, 0.58, r'$\mathbf{Ni}$' + f'\nln μ = {ni_mu:.2f}\n2σ = {ni_2sd:.2f}',
-            transform=axs[1].transAxes, fontsize=TEXT_FS + 1, va='center', ha='right', color=COL_NI)
+_neg = lambda v: f'{v:.2f}'.replace('-', '\u2212')   # true minus sign
+axs[1].text(0.025, 0.84, r'$\mathbf{Co}$' + f'\nln μ = {_neg(co_mu)}\n2σ = {co_2sd:.2f}',
+            transform=axs[1].transAxes, fontsize=TEXT_FS - 0.5, va='top', ha='left',
+            color=COL_CO, zorder=6, linespacing=1.15)
+axs[1].text(0.985, 0.69, r'$\mathbf{Ni}$' + f'\nln μ = {_neg(ni_mu)}\n2σ = {ni_2sd:.2f}',
+            transform=axs[1].transAxes, fontsize=TEXT_FS - 0.5, va='top', ha='right',
+            color=COL_NI, zorder=6, linespacing=1.15)
 axs[1].set_xlabel(r'ln $\mathbfit{k}_\mathbf{d}$ (s$^{\mathbf{-1}}$)')
 axs[1].set_ylabel('Probability')
 axs[1].set_xlim(-20, 10)
 all_y = pd.concat([df_ni['Prob(Ni)'].dropna(), df_co['Prob(Co)'].dropna()])
 axs[1].set_ylim(0, all_y.max() * 1.05)
 axs[1].legend(loc='upper right', borderpad=0.1, borderaxespad=0.2, handlelength=1.6,
-              handletextpad=0.4, labelspacing=0.15, fontsize=6.5)
+              handletextpad=0.4, labelspacing=0.1, fontsize=6)
 axs[1].yaxis.set_major_locator(MaxNLocator(4))
 axs[1].text(0.04, 0.96, 'b', transform=axs[1].transAxes,
             fontsize=PANEL_FS, fontweight='bold', va='top')
@@ -239,12 +242,12 @@ axs[2].scatter(df_b['Age (P/T Yichang)'], df_b['P/T (Reconstructed, Yichang)'],
 axs[2].set_xlabel('Year CE')
 axs[2].set_ylabel('P/T')
 axs[2].set_xlim(1950, 2000)
-axs[2].set_ylim(0.159, 0.205)   # room below the record for the legend
+axs[2].set_ylim(0.156, 0.205)   # room below the record for the legend
 # The R2/p annotation is not drawn: panel c is a check on the absolute level of the
 # reconstruction, not an independent test of temporal skill. r_sq_b / p_b are still
 # computed above and printed to stdout for the record.
-axs[2].legend(loc='lower left', borderpad=0.1, borderaxespad=0.15,
-              handlelength=1.2, handletextpad=0.4, labelspacing=0.15, fontsize=6.5)
+axs[2].legend(loc='lower left', borderpad=0.1, borderaxespad=0.7,
+              handlelength=1.2, handletextpad=0.4, labelspacing=0.1, fontsize=6)
 axs[2].set_xticks(np.arange(1950, 2001, 10))
 axs[2].set_yticks([0.170, 0.180, 0.190, 0.200])
 axs[2].text(0.04, 0.96, 'c', transform=axs[2].transAxes,
