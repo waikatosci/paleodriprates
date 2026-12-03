@@ -1,8 +1,8 @@
-cff-version: 1.2.0
+cff-version: 1.3.0
 message: "If you use this software, please cite it as below, together with the associated article."
 type: software
 title: "paleodriprates: kinetic proxy reconstruction of stalagmite drip rates and precipitation"
-version: 1.2.0
+version: 1.3.0
 date-released: 2026-12-03
 license: MIT
 repository-code: "https://github.com/waikatosci/paleodriprates"
