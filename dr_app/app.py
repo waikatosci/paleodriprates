@@ -790,7 +790,7 @@ HTML = r'''<!DOCTYPE html>
                 <label style="font-size:11px">Window size (pts)
                   <span style="color:var(--muted);font-weight:400" title="Number of points in the centred rolling window used to compute local mean and SD for spike detection. Use 0 for global sigma-clip.">(?)</span>
                 </label>
-                <input type="number" id="te-winsize" value="50" min="0" step="10"
+                <input type="number" id="te-winsize" value="11" min="0" step="1"
                        style="width:100%" oninput="updatePreviewChart()">
               </div>
               <button onclick="applyPreprocessing()" class="btn btn-primary"
@@ -868,7 +868,7 @@ HTML = r'''<!DOCTYPE html>
         <div class="form-grid">
           <div class="field">
             <label>Station name</label>
-            <input type="text" id="station_name" value="Cave Site" placeholder="e.g. Heshang">
+            <input type="text" id="station_name" value="Heshang" placeholder="e.g. Heshang">
           </div>
           <div class="field">
             <label>Calibration age min (yrs BP)
@@ -967,14 +967,14 @@ HTML = r'''<!DOCTYPE html>
         <div class="form-grid">
           <div class="field">
             <label>Cave temperature (°C)</label>
-            <input type="number" id="temp_C" value="16.5" step="0.1">
+            <input type="number" id="temp_C" value="12" step="0.1">
           </div>
           <div class="field">
             <label>Monitored drip rate (drips min⁻¹)
               <span style="color:var(--muted);font-weight:400;font-size:9px;cursor:help"
                     title="Modern observed drip rate used to anchor Kd estimation for all TEs. Leave blank or 0 to use literature Kd values."> (?)</span>
             </label>
-            <input type="number" id="global_drip_rate" value="10" step="0.5" min="0"
+            <input type="number" id="global_drip_rate" value="16.66" step="0.5" min="0"
                    oninput="updateAllParamHints()">
             <div id="global_drip_hint" style="font-size:9.5px;color:var(--muted);margin-top:3px;min-height:13px;line-height:1.4">
               Used to compute ln(Kd) from observed TE concentrations via kinetic inversion.
@@ -1924,10 +1924,11 @@ function renderTERows() {
 // aq_conc are order-of-magnitude starting points — cave-specific.
 // Pre-filled with the published HS4 (Heshang Cave) parameters, sigma = pi/sqrt(6)
 // = 1.282549830161864 fixed a priori as a kinetic constant (Hartland et al.,
-// Nature Communications). Kd_mn, aq_conc and Ca are the refitted values.
+// Nature Communications). Kd_mn is anchored to the 2004-2023 annual-baseflow mean,
+// 16.66 drips/min. Keep in step with PRODUCTION_SETTINGS.md.
 const ELEM_DEFAULTS = {
-  'Ni': { Kd_mn: -3.9361940015, Kd_sd: 1.282549830161864, F: 0.01, InertF: 0.10, aq_conc: 4.370005432, K_e: 1.0 },
-  'Co': { Kd_mn: -5.5162692714, Kd_sd: 1.282549830161864, F: 0.01, InertF: 0.40, aq_conc: 0.460490861, K_e: 1.0 },
+  'Ni': { Kd_mn: -3.8372, Kd_sd: 1.282549830161864, F: 0.01, InertF: 0.10, aq_conc: 4.370005432, K_e: 1.0 },
+  'Co': { Kd_mn: -5.4171, Kd_sd: 1.282549830161864, F: 0.01, InertF: 0.40, aq_conc: 0.460490861, K_e: 1.0 },
   'Cu': { Kd_mn: -0.083, Kd_sd: 1.282549830161864, F: 0.00001, InertF: 0.10, aq_conc: 1.000, K_e: 1.0 },
 };
 const ELEM_DEFAULT_FALLBACK = { Kd_mn: -2.000, Kd_sd: 1.282549830161864, F: 0.00001, InertF: 0.10, aq_conc: 1.000, K_e: 1.0 };
@@ -2032,17 +2033,17 @@ function makeTEParamCard(n, detectedElem) {
       <div class="field" style="grid-column:1/-1">
         <div style="display:flex;gap:6px;margin-bottom:8px">
           <button id="${p}_kd_mode_dr" onclick="setKdMode('${p}','driprate')"
-                  class="btn btn-primary"
+                  class="btn btn-ghost"
                   style="flex:1;padding:7px 10px;font-size:10px;height:auto">
             💧 From drip rate
           </button>
           <button id="${p}_kd_mode_lit" onclick="setKdMode('${p}','manual')"
-                  class="btn btn-ghost"
+                  class="btn btn-primary"
                   style="flex:1;padding:7px 10px;font-size:10px;height:auto">
             📖 Literature / manual
           </button>
         </div>
-        <div id="${p}_dr_wrap" style="margin-bottom:8px">
+        <div id="${p}_dr_wrap" style="margin-bottom:8px;display:none">
           <div style="margin-top:4px">
             <label style="font-size:11px;color:var(--muted)">
               Calibration window — anchor to most recent
@@ -2063,8 +2064,7 @@ function makeTEParamCard(n, detectedElem) {
           <div>
             <label style="font-size:11px;color:var(--muted)">Mean ln(K<sub>d</sub>)</label>
             <input type="number" id="${p}_Kd_mn" value="${d.Kd_mn}" step="0.001"
-                   oninput="updateParamHints('${p}')"
-                   readonly style="opacity:0.6;cursor:not-allowed">
+                   oninput="updateParamHints('${p}')">
             <div id="${p}_Kd_mn_hint" style="font-size:9.5px;color:var(--muted);margin-top:3px;min-height:13px;line-height:1.4"></div>
           </div>
           <div>
@@ -3432,7 +3432,7 @@ function collectParams() {
     v_res:                parseInt(document.getElementById('v_res')?.value) || 5000,
     depth_res:            document.getElementById('depth_res')?.value || '1',
     hiatus_zones:         hiatusZones.filter(z => z.from !== z.to),
-    outlier_win_size:     parseInt(document.getElementById('te-winsize')?.value) || 50,
+    outlier_win_size:     parseInt(document.getElementById('te-winsize')?.value) || 11,
     semi_anchor:          v('semi_anchor'),
     semi_ref_min:         v('semi_ref_min'),
     semi_ref_max:         v('semi_ref_max'),
@@ -4608,7 +4608,7 @@ function setKdMode(prefix, mode) {
 
 function getKdMode(prefix) {
   const input = document.getElementById(prefix + '_Kd_mn');
-  return input?.dataset?.kdMode || 'driprate';
+  return input?.dataset?.kdMode || 'manual';
 }
 
 function getVRef() {
@@ -4789,7 +4789,7 @@ function updateParamHints(prefix) {
   // Kd_sd: spread note
   const sh = h(prefix+'_Kd_sd_hint');
   if (sh&&isFinite(kdSd))
-    sh.textContent = `±1σ spans ${Math.exp(kdSd).toFixed(2)}× in Kd. Lindeman 2022 default: 1.385.`;
+    sh.textContent = `±1σ spans ${Math.exp(kdSd).toFixed(2)}× in Kd. Published HS4 value: 1.283 (π/√6).`;
 
   // aq_conc: show ppb equivalent
   const ah = h(prefix+'_aq_hint');
@@ -5221,7 +5221,7 @@ function escHtml(s) {
 
 // ── Initialise on page load ───────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('%c 💧 Dr Paleo v54 loaded ', 'background:#4cc9a0;color:#0d1117;font-weight:bold;padding:2px 8px;border-radius:4px');
+  console.log('%c 💧 Dr Paleo v55 loaded ', 'background:#4cc9a0;color:#0d1117;font-weight:bold;padding:2px 8px;border-radius:4px');
   renderTEParamCards();
   setAnalysisMode(analysisMode);
   setReconMode(reconMode);

@@ -76,8 +76,8 @@ The repository includes example input files from stalagmite HS4, Heshang Cave, C
 
 1. Navigate to Model Parameters.
 2. All defaults are pre-set for HS4; you should not need to change anything.
-3. Verify that the element selectors show Co (TE1) and Ni (TE2).
-4. The monitored drip rate, Kp, Kd, and kinetic fractions are all populated from the literature defaults.
+3. Verify that the element selectors show Ni (TE1) and Co (TE2).
+4. The monitored drip rate, Kp, Kd, and kinetic fractions are set to the published HS4 values (`PRODUCTION_SETTINGS.md`), in Literature / manual mode. For another site, enter your own values.
 
 ### Step 3 — Run
 
