@@ -279,7 +279,7 @@ Manuscript:
 > Hartland, A., Goswami, B., Höpker, S.N., Park, J., Torres Rojas, D., Liao, J., Fox, B.R.S., Marwan, N., Breitenbach, S.F.M. & Hu, C. (submitted 2026, Nature Communications; NCOMMS-26-041445-T). Quantifying past monsoon rainfall without oxygen isotopes. Preprint and DOI to follow.
 
 Repository:
-> Hartland, A., Goswami, B. & Park, J. (2026). waikatosci/paleodriprates (v1.3.0). Zenodo. The archive DOI for each version is listed on the release page: https://github.com/waikatosci/paleodriprates/releases
+> Hartland, A., Goswami, B. & Park, J. (2026). waikatosci/paleodriprates (v1.3.1). Zenodo. The archive DOI for each version is listed on the release page: https://github.com/waikatosci/paleodriprates/releases
 
 Partitioning model foundation:
 > Lindeman, I., Hansen, M., Scholz, D., Breitenbach, S.F.M. & Hartland, A. (2022). Effects of organic matter complexation on partitioning of transition metals into calcite: cave-analogue crystal growth experiments. Geochimica et Cosmochimica Acta 317, 118-137.

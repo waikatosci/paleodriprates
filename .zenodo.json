@@ -1,7 +1,7 @@
 {
-  "title": "waikatosci/paleodriprates: kinetic proxy reconstruction of stalagmite drip rates and precipitation (v1.3.0, Nature Communications acceptance)",
+  "title": "waikatosci/paleodriprates: kinetic proxy reconstruction of stalagmite drip rates and precipitation (v1.3.1, Dr Paleo opens on the published HS4 settings)",
   "upload_type": "software",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "license": "MIT",
   "creators": [
     {
@@ -17,7 +17,7 @@
       "affiliation": "Lincoln Agritech Ltd"
     }
   ],
-  "description": "<p>Python code and data for the kinetic proxy reconstruction of stalagmite drip rates and precipitation from Co and Ni in speleothem calcite (organic-metal complex dissociation, Bayesian inversion), with the HS4 (Heshang Cave, central China) inputs, the calibration, the companion analyses and every script behind the display items of Hartland et al., \"Quantifying past monsoon rainfall without oxygen isotopes\", Nature Communications (NCOMMS-26-041445).</p><p>This version is the state of the repository at acceptance (3 December 2026) and reproduces the published figures. Changes since v1.2.0: figure scripts at printed size with the typography of the Illustrator pass built in; Fig. 2 redrawn with the modern monsoon fringe digitised from Wang et al. (2014) and Corchia Cave added; Fig. 5 without the age-propagated envelope (now a supplementary figure); the PMIP4 bar in Fig. 6b plotted without an error bar; the Source Data workbook updated (monsoon fringe, Corchia, Mg-Sr-Ca digest for the 8.2 ka interval); events_differ_pcp.py replacing events_differ_lithogenic.py; insolation_common_filter.py added; documentation updated.</p><p>The full ensemble of age-propagated drip-rate realisations is too large for the archive; its summary is included, and the ensemble can be regenerated with the released code at the documented run settings.</p>",
+  "description": "<p>Python code and data for the kinetic proxy reconstruction of stalagmite drip rates and precipitation from Co and Ni in speleothem calcite (organic-metal complex dissociation, Bayesian inversion), with the HS4 (Heshang Cave, central China) inputs, the calibration, the companion analyses and every script behind the display items of Hartland et al., \"Quantifying past monsoon rainfall without oxygen isotopes\", Nature Communications (NCOMMS-26-041445).</p><p>v1.3.1 (21 December 2026): the Dr Paleo app now opens on the published HS4 run settings (ln Kd Ni -3.8372 and Co -5.4171 in Literature / manual mode, monitored drip rate 16.66 drips/min, outlier window 11, 12 °C, station Heshang), matching dr_app/PRODUCTION_SETTINGS.md, so a default run on the HS4 input reproduces the published drip-rate series. Code and results are otherwise as in v1.3.0.</p><p>v1.3.0 was the state of the repository at acceptance (3 December 2026) and reproduces the published figures. Changes since v1.2.0: figure scripts at printed size with the typography of the Illustrator pass built in; Fig. 2 redrawn with the modern monsoon fringe digitised from Wang et al. (2014) and Corchia Cave added; Fig. 5 without the age-propagated envelope (now a supplementary figure); the PMIP4 bar in Fig. 6b plotted without an error bar; the Source Data workbook updated (monsoon fringe, Corchia, Mg-Sr-Ca digest for the 8.2 ka interval); events_differ_pcp.py replacing events_differ_lithogenic.py; insolation_common_filter.py added; documentation updated.</p><p>The full ensemble of age-propagated drip-rate realisations is too large for the archive; its summary is included, and the ensemble can be regenerated with the released code at the documented run settings.</p>",
   "keywords": [
     "speleothem",
     "stalagmite",
